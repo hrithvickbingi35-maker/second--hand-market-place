@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Marketplace Prototype</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f9f9fb;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #4a6cf7;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+    }
+
+    header h1 { font-size: 1.5rem; }
+    nav a {
+      color: #fff;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover { opacity: 0.8; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: linear-gradient(135deg, #4a6cf7, #7a5cff);
+      color: white;
+    }
+
+    .hero h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .hero p { opacity: 0.9; }
+
+    /* Search bar */
+    .search-bar {
+      display: flex;
+      justify-content: center;
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 6px 0 0 6px;
+    }
+
+    .search-bar button {
+      padding: 0.7rem 1.2rem;
+      border: none;
+      background: #4a6cf7;
+      color: #fff;
+      border-radius: 0 6px 6px 0;
+      cursor: pointer;
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem auto;
+      max-width: 900px;
+    }
+
+    .cat {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .cat:hover { transform: scale(1.05); background: #f0f4ff; }
+
+    /* Grid for items */
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-body { padding: 1rem; }
+    .card-body h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .price { color: #4a6cf7; font-weight: bold; margin-bottom: 0.5rem; }
+
+    .stars { color: gold; font-size: 0.9rem; }
+
+    .btn {
+      display: inline-block;
+      background: #4a6cf7;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Auth form */
+    .auth {
+      max-width: 400px;
+      background: #fff;
+      margin: 3rem auto;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: none; /* Hidden by default */
+    }
+
+    .auth h2 { text-align: center; margin-bottom: 1rem; }
+    .auth input {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .auth button {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      background: #4a6cf7;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+    }
+
+    /* Mobile tweaks for categories */
+    @media (max-width: 600px) {
+      .categories {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 0 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>LocalTrade</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Browse</a>
+      <a href="#" onclick="toggleAuth()">Login</a>
+      <a href="#">Signup</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Buy & Sell Locally</h2>
+    <p>Find great deals nearby and give items a second life 🌍</p>
+  </section>
+
+  <!-- SEARCH -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search for products, categories, or locations..." id="searchInput">
+    <button onclick="performSearch()">Search</button>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="categories">
+    <div class="cat" aria-label="Electronics category" onclick="filterByCategory('electronics')">📱 Electronics</div>
+    <div class="cat" aria-label="Sports category" onclick="filterByCategory('sports')">🚲 Sports</div>
+    <div class="cat" aria-label="Furniture category" onclick="filterByCategory('furniture')">🛋 Furniture</div>
+    <div class="cat" aria-label="Clothing category" onclick="filterByCategory('clothing')">👕 Clothing</div>
+    <div class="cat" aria-label="Books category" onclick="filterByCategory('books')">📚 Books</div>
+    <div class="cat" aria-label="Vehicles category" onclick="filterByCategory('vehicles')">🚗 Vehicles</div>
+  </div>
+
+  <!-- LISTINGS -->
+  <div class="container">
+    <div class="grid" id="itemGrid">
+      <div class="card" data-category="electronics">
+        <img src="https://source.unsplash.com/400x300/?laptop" alt="Used HP Laptop">
+        <div class="card-body">
+          <h3>Used Laptop - HP</h3>
+          <p class="price">$400</p>
+          <p class="stars">⭐⭐⭐⭐☆ (12 reviews)</p>
+          <a href="#" class="btn">View Item</a>
+        </div>
+      </div>
+
+      <div class="card" data-category="sports">
+        <img src="https://source.unsplash.com/400x300/?bicycle" alt="Mountain Bike">
+        <div class="card-body">
+          <h3>Mountain Bike</h3>
+          <p class="price">$150</p>
+          <p class="stars">⭐⭐⭐☆☆ (5 reviews)</p>
+          <a href="#" class="btn">View Item</a>
+        </div>
+      </div>
+
+      <div class="card" data-category="furniture">
+        <img src="https://source.unsplash.com/400x300/?furniture" alt="Wooden Chair">
+        <div class="card-body">
+          <h3>Wooden Chair</h3>
+          <p class="price">$60</p>
+          <p class="stars">⭐⭐⭐⭐⭐ (20 reviews)</p>
+          <a href="#" class="btn">View Item</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH FORM MOCKUP -->
+  <div class="auth" id="authForm">
+    <h2>Login</h2>
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="Email">
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="handleLogin()">Login</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; <span id="currentYear"></span> LocalTrade Marketplace | Prototype UI</p>
+  </footer>
+
+  <script>
+    // Set current year dynamically
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Toggle auth form
+    function toggleAuth() {
+      const auth = document.getElementById('authForm');
+      auth.style.display = auth.style.display === 'block' ? 'none' : 'block';
+      if (auth.style.display === 'block') {
+        auth.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Basic search functionality
+    function performSearch() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('#itemGrid .card');
+      cards.forEach(card => {
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        card.style.display = title.includes(query) ? 'block' : 'none';
+      });
+      if (query === '') {
+        cards.forEach(card => card.style.display = 'block');
+      }
+    }
+
+    // Category filter (basic - hides non-matching)
+    function filterByCategory(category) {
+      const cards = document.querySelectorAll('#itemGrid .card');
+      cards.forEach(card => {
+        if (card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Mock login handler
+    function handleLogin() {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      if (email && password) {
+        alert('Login successful! (Mock - In real app, send to backend)');
+        document.getElementById('authForm').style.display = 'none';
+      } else {
+        alert('Please enter email and password.');
+      }
+    }
+
+    // Allow Enter key for search
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        performSearch();
+      }
+    });
+  </script>
+
+</body>
+</html>
